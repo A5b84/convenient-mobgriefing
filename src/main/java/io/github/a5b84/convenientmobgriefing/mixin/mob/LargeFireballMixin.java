@@ -13,13 +13,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LargeFireball.class)
 public abstract class LargeFireballMixin {
 
-  @ModifyArg(method = "onHit", at = @At(value = "INVOKE", target = Targets.GET_RULE_VALUE))
+  @ModifyArg(method = "explode", at = @At(value = "INVOKE", target = Targets.GET_RULE_VALUE))
   private GameRule<Boolean> mobGriefingProxy(GameRule<Boolean> old) {
     return ModRules.FIREBALL_EXPLOSIONS;
   }
 
   @Inject(
-      method = "onHit",
+      method = "explode",
       at =
           @At(
               value = "INVOKE",
@@ -30,7 +30,7 @@ public abstract class LargeFireballMixin {
   }
 
   @Inject(
-      method = "onHit",
+      method = "explode",
       at =
           @At(
               value = "INVOKE",

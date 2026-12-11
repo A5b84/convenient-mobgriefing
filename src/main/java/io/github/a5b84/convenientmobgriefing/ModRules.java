@@ -32,11 +32,14 @@ public final class ModRules {
       EVOKERS_CONVERT_SHEEP = registerOverrideRule("evokers_convert_sheep", LENIENT_GRIEFING),
       FARMLAND_TRAMPLING = registerOverrideRule("farmland_trampling", LENIENT_GRIEFING),
       FOXES_EAT_BERRIES = registerOverrideRule("foxes_eat_berries", LENIENT_GRIEFING),
+      MOB_ENCHANTMENTS_PLACE_BLOCKS =
+          registerOverrideRule("mob_enchantments_place_blocks", LENIENT_GRIEFING),
+      MOB_PROJECTILES_AFFECT_BLOCKS =
+          registerOverrideRule("mob_projectiles_affect_blocks", LENIENT_GRIEFING),
+      MOBS_DAMAGE_BRITTLE_ICE = registerOverrideRule("mobs_damage_brittle_ice", LENIENT_GRIEFING),
       MOBS_DAMAGE_TURTLE_EGGS = registerOverrideRule("mobs_damage_turtle_eggs", LENIENT_GRIEFING),
       MOBS_MELT_POWDER_SNOW = registerOverrideRule("mobs_melt_powder_snow", LENIENT_GRIEFING),
       MOBS_PICK_UP_ITEMS = registerOverrideRule("mobs_pick_up_items", LENIENT_GRIEFING),
-      MOB_PROJECTILES_AFFECT_BLOCKS =
-          registerOverrideRule("mob_projectiles_affect_blocks", LENIENT_GRIEFING),
       PIGLIN_BARTERING = registerOverrideRule("piglin_bartering", LENIENT_GRIEFING),
       RABBITS_EAT_CARROTS = registerOverrideRule("rabbits_eat_carrots", LENIENT_GRIEFING),
       RAVAGER_GRIEFING = registerOverrideRule("ravager_griefing", LENIENT_GRIEFING),

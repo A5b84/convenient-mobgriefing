@@ -1,5 +1,10 @@
 # Changelog
 
+### [2.2.3](https://github.com/A5b84/convenient-mobgriefing/releases/tag/v2.2.3) (Minecraft 26.4)
+
+- Updated to 26.4.
+- Whether mobs place Frosted Ice and damage Brittle Ice is now controled by the `convenient_mobgriefing:lenient_griefing` game rule, with their individual overrides being `convenient_mobgriefing:lenient_griefing.override.mob_enchantments_place_blocks` and `convenient_mobgriefing:lenient_griefing.override.mobs_damage_brittle_ice`.
+
 ### [2.2.2](https://github.com/A5b84/convenient-mobgriefing/releases/tag/v2.2.2) (Minecraft 26.2)
 
 - Updated to 26.2.

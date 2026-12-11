@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class WitherSkullMixin {
 
   @Inject(
-      method = "onHit",
+      method = "explode",
       at =
           @At(
               value = "INVOKE",
@@ -23,7 +23,7 @@ public abstract class WitherSkullMixin {
   }
 
   @Inject(
-      method = "onHit",
+      method = "explode",
       at =
           @At(
               value = "INVOKE",
