@@ -3,10 +3,22 @@ plugins {
 	id 'maven-publish'
 }
 
+
+repositories {
+	maven {
+		name = 'Nucleoid'
+		url = 'https://maven.nucleoid.xyz/'
+		content {
+			includeGroup('eu.pb4')
+		}
+	}
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation include("eu.pb4:polymer-core:${project.polymer_version}")
 }
 
 loom {

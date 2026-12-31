@@ -1,6 +1,9 @@
 package io.github.a5b84.convenientmobgriefing;
 
+import eu.pb4.polymer.core.api.other.PolymerGameRule;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleBuilder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
@@ -65,9 +68,10 @@ public final class ModRules {
   @Nullable public static GameRule<Boolean> projectileMayInteractOverride;
 
   private static GameRule<Boolean> registerBaseRule(String name) {
-    return GameRuleBuilder.forBoolean(true)
-        .category(GameRuleCategory.MOBS)
-        .buildAndRegister(Mod.identifier(name));
+    GameRule<Boolean> rule =
+        GameRuleBuilder.forBoolean(true).category(GameRuleCategory.MOBS).build();
+    register(Mod.identifier(name), rule);
+    return rule;
   }
 
   private static GameRule<Boolean> registerOverrideRule(String name, GameRule<Boolean> baseRule) {
@@ -75,10 +79,14 @@ public final class ModRules {
     Identifier overrideIdentifier =
         Mod.identifier(baseRuleIdentifier.getPath() + ".override." + name);
     GameRule<OverrideMode> overrideRule =
-        GameRuleBuilder.forEnum(OverrideMode.DEFAULT)
-            .category(GameRuleCategory.MOBS)
-            .buildAndRegister(overrideIdentifier);
+        GameRuleBuilder.forEnum(OverrideMode.DEFAULT).category(GameRuleCategory.MOBS).build();
+    register(overrideIdentifier, overrideRule);
     return new MobGriefingOverrideDynamicGameRule(overrideRule, baseRule);
+  }
+
+  private static void register(Identifier id, GameRule<?> rule) {
+    Registry.register(BuiltInRegistries.GAME_RULE, id, rule);
+    PolymerGameRule.registerOverlay(rule);
   }
 
   public static void registerRules() {

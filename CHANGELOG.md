@@ -1,5 +1,9 @@
 # Changelog
 
+### [2.2.4](https://github.com/A5b84/convenient-mobgriefing/releases/tag/v2.2.4) (Minecraft 26.4-26.4.1+)
+
+- Fixed players being unable to connect to servers if they don't have the mod installed as well (#29). 
+
 ### [2.2.3](https://github.com/A5b84/convenient-mobgriefing/releases/tag/v2.2.3) (Minecraft 26.4)
 
 - Updated to 26.4.
